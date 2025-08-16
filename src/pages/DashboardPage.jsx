@@ -1,15 +1,16 @@
-import WidgetSidebar from "../components/sidebar/WidgetSidebar";
+import React, { useState, useEffect } from "react";
+import { useDashboard } from "../context/DashboardContext";
 import Canvas from "../components/canvas/Canvas";
-import PropertiesPanel from "../components/properties/PropertiesPanel";
+import { WidgetSidebar, PropertiesPanel } from "../components/LazyComponents";
 import ThemeSwitcher from "../components/theming/ThemeSwitcher";
 import Header from "../components/Header";
 import Notification from "../components/Notification";
-import { useDashboard } from "../context/DashboardContext";
 import { getCurrentThemeColors } from "../utils/themeUtils.js";
 
 export default function DashboardPage({ dashboardId }) {
   const { state } = useDashboard();
   const themeColors = getCurrentThemeColors(state.seasonalTheme, state.theme === "dark");
+  const [showPropsMobile, setShowPropsMobile] = useState(false);
 
   // Show loading screen while dashboard is loading
   if (state.isLoading) {
@@ -46,11 +47,39 @@ export default function DashboardPage({ dashboardId }) {
       {/* Header */}
       <Header />
 
+      {/* Mobile toggle for properties panel */}
+      <div className="md:hidden px-4 py-2 flex justify-end">
+        <button
+          onClick={() => setShowPropsMobile((s) => !s)}
+          className="px-3 py-1 rounded bg-blue-600 text-white text-sm"
+        >
+          {showPropsMobile ? "Hide Properties" : "Show Properties"}
+        </button>
+      </div>
+
       {/* Main Content */}
-      <div className="flex flex-1 overflow-hidden">
-        <WidgetSidebar />
-        <Canvas />
-        <PropertiesPanel />
+      <div className="flex-1 overflow-hidden">
+        {/* Two layouts: md+ shows three-column flex; small screens stack */}
+        <div className="hidden md:flex h-full overflow-hidden">
+          <WidgetSidebar />
+          <Canvas />
+          <PropertiesPanel />
+        </div>
+
+        {/* Mobile/Small screens: stack sidebar and canvas; properties panel toggles */}
+        <div className="md:hidden flex flex-col h-full overflow-hidden">
+          <div className="flex-shrink-0">
+            <WidgetSidebar />
+          </div>
+          <div className="flex-1 min-h-0">
+            <Canvas />
+          </div>
+          {showPropsMobile && (
+            <div className="flex-shrink-0 border-t">
+              <PropertiesPanel />
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Theme Switcher */}

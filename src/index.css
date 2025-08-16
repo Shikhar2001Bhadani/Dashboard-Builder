@@ -2,103 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar for sidebar */
+.sidebar-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 3px;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
 /* Hide scrollbar completely for sidebar */
 .sidebar-scrollbar {
-  scrollbar-width: none !important; /* Firefox */
-  -ms-overflow-style: none !important; /* IE and Edge */
-}
-
-.sidebar-scrollbar::-webkit-scrollbar {
-  display: none !important; /* Chrome, Safari and Opera */
-}
-
-/* Alternative approach - very transparent scrollbar */
-.scrollbar-thin {
-  scrollbar-width: thin !important;
-}
-
-.scrollbar-thin::-webkit-scrollbar {
-  width: 4px !important;
-}
-
-.scrollbar-thin::-webkit-scrollbar-track {
-  background: transparent !important;
-  border-radius: 2px !important;
-}
-
-.scrollbar-thin::-webkit-scrollbar-thumb {
-  background: transparent !important;
-  border-radius: 2px !important;
-}
-
-.scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.1) !important;
-}
-
-/* Dark theme scrollbar */
-.dark .scrollbar-thin::-webkit-scrollbar-track {
-  background: transparent !important;
-}
-
-.dark .scrollbar-thin::-webkit-scrollbar-thumb {
-  background: transparent !important;
-}
-
-.dark .scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.05) !important;
-}
-
-/* Specific sidebar scrollbar styles */
-.flex-1.overflow-y-auto.scrollbar-thin::-webkit-scrollbar-track {
-  background: transparent !important;
-}
-
-.flex-1.overflow-y-auto.scrollbar-thin::-webkit-scrollbar-thumb {
-  background: transparent !important;
-}
-
-.flex-1.overflow-y-auto.scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.05) !important;
-}
-
-.dark .flex-1.overflow-y-auto.scrollbar-thin::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.03) !important;
-}
-
-/* Left-side scrollbar for sidebar */
-.sidebar-scrollbar {
-  direction: rtl;
-}
-
-.sidebar-scrollbar > * {
-  direction: ltr;
-}
-
-.sidebar-scrollbar::-webkit-scrollbar {
-  width: 0 !important;
-  display: none !important;
-}
-
-/* Force hide scrollbar for sidebar */
-.flex-1.overflow-y-auto.scrollbar-thin.sidebar-scrollbar {
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-}
-
-.flex-1.overflow-y-auto.scrollbar-thin.sidebar-scrollbar::-webkit-scrollbar {
-  width: 0 !important;
-  display: none !important;
-}
-
-/* Additional aggressive hiding for sidebar */
-div[class*="flex-1"][class*="overflow-y-auto"][class*="scrollbar-thin"][class*="sidebar-scrollbar"] {
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-}
-
-div[class*="flex-1"][class*="overflow-y-auto"][class*="scrollbar-thin"][class*="sidebar-scrollbar"]::-webkit-scrollbar {
-  width: 0 !important;
-  display: none !important;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
 }
 
 /* Hide scrollbar for any element with sidebar-scrollbar class */
@@ -110,4 +91,23 @@ div[class*="flex-1"][class*="overflow-y-auto"][class*="scrollbar-thin"][class*="
 *[class*="sidebar-scrollbar"]::-webkit-scrollbar {
   width: 0 !important;
   display: none !important;
+}
+
+/* Transparent scrollbar utility */
+.transparent-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.transparent-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.transparent-scrollbar::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+
+.transparent-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
 }

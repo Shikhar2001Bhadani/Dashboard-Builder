@@ -28,7 +28,6 @@ export const saveDashboardState = async (dashboardData) => {
       email: user.email
     });
 
-    console.log("Dashboard state saved successfully");
   } catch (error) {
     console.error("Error saving dashboard state:", error);
     throw error;
@@ -49,7 +48,6 @@ export const loadDashboardState = async () => {
 
     if (dashboardSnap.exists()) {
       const data = dashboardSnap.data();
-      console.log("Dashboard state loaded successfully");
       return {
         widgets: data.widgets || [],
         theme: data.theme || "light",
@@ -59,7 +57,6 @@ export const loadDashboardState = async () => {
         lastModifiedBy: data.lastModifiedBy || null
       };
     } else {
-      console.log("No existing dashboard found, starting fresh");
       return {
         widgets: [],
         theme: "light",

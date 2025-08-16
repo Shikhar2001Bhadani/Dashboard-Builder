@@ -1,0 +1,67 @@
+// Widget type constants
+export const WIDGET_TYPES = {
+  TEXT: 'text',
+  CHART: 'chart',
+  LINE_CHART: 'lineChart',
+  PIE_CHART: 'pieChart',
+  AREA_CHART: 'areaChart',
+  GAUGE: 'gauge',
+  IMAGE: 'image',
+  COUNTER: 'counter',
+  CALENDAR: 'calendar',
+  TABLE: 'table',
+  BUTTON: 'button',
+  HEADING: 'heading',
+  PROGRESS: 'progress',
+  VIDEO: 'video',
+  TOGGLE: 'toggle',
+  SLIDER: 'slider'
+};
+
+// Widget categories for sidebar organization
+export const WIDGET_CATEGORIES = {
+  CONTENT: 'content',
+  CHARTS: 'charts',
+  INTERACTIVE: 'interactive',
+  MEDIA: 'media'
+};
+
+// Widget category mappings
+export const WIDGET_CATEGORY_MAP = {
+  [WIDGET_TYPES.TEXT]: WIDGET_CATEGORIES.CONTENT,
+  [WIDGET_TYPES.HEADING]: WIDGET_CATEGORIES.CONTENT,
+  [WIDGET_TYPES.CHART]: WIDGET_CATEGORIES.CHARTS,
+  [WIDGET_TYPES.LINE_CHART]: WIDGET_CATEGORIES.CHARTS,
+  [WIDGET_TYPES.PIE_CHART]: WIDGET_CATEGORIES.CHARTS,
+  [WIDGET_TYPES.AREA_CHART]: WIDGET_CATEGORIES.CHARTS,
+  [WIDGET_TYPES.GAUGE]: WIDGET_CATEGORIES.CHARTS,
+  [WIDGET_TYPES.PROGRESS]: WIDGET_CATEGORIES.CHARTS,
+  [WIDGET_TYPES.COUNTER]: WIDGET_CATEGORIES.CHARTS,
+  [WIDGET_TYPES.BUTTON]: WIDGET_CATEGORIES.INTERACTIVE,
+  [WIDGET_TYPES.TOGGLE]: WIDGET_CATEGORIES.INTERACTIVE,
+  [WIDGET_TYPES.SLIDER]: WIDGET_CATEGORIES.INTERACTIVE,
+  [WIDGET_TYPES.CALENDAR]: WIDGET_CATEGORIES.INTERACTIVE,
+  [WIDGET_TYPES.TABLE]: WIDGET_CATEGORIES.INTERACTIVE,
+  [WIDGET_TYPES.IMAGE]: WIDGET_CATEGORIES.MEDIA,
+  [WIDGET_TYPES.VIDEO]: WIDGET_CATEGORIES.MEDIA
+};
+
+// Default widget dimensions
+export const DEFAULT_WIDGET_DIMENSIONS = {
+  [WIDGET_TYPES.TEXT]: { width: 300, height: 200 },
+  [WIDGET_TYPES.CHART]: { width: 400, height: 300 },
+  [WIDGET_TYPES.LINE_CHART]: { width: 400, height: 300 },
+  [WIDGET_TYPES.PIE_CHART]: { width: 350, height: 350 },
+  [WIDGET_TYPES.AREA_CHART]: { width: 400, height: 300 },
+  [WIDGET_TYPES.GAUGE]: { width: 200, height: 200 },
+  [WIDGET_TYPES.IMAGE]: { width: 300, height: 200 },
+  [WIDGET_TYPES.COUNTER]: { width: 200, height: 150 },
+  [WIDGET_TYPES.CALENDAR]: { width: 300, height: 400 },
+  [WIDGET_TYPES.TABLE]: { width: 500, height: 300 },
+  [WIDGET_TYPES.BUTTON]: { width: 150, height: 80 },
+  [WIDGET_TYPES.HEADING]: { width: 300, height: 80 },
+  [WIDGET_TYPES.PROGRESS]: { width: 300, height: 100 },
+  [WIDGET_TYPES.VIDEO]: { width: 400, height: 300 },
+  [WIDGET_TYPES.TOGGLE]: { width: 150, height: 120 },
+  [WIDGET_TYPES.SLIDER]: { width: 250, height: 100 }
+};

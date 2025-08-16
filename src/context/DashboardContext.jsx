@@ -20,6 +20,7 @@ const initialState = {
   lastModifiedBy: null,
   isLoading: true,
   isSaving: false,
+  selectedCompany: "Amazon"
 };
 
 function reducer(state, action) {
@@ -42,10 +43,6 @@ function reducer(state, action) {
       const updatedWidgets = state.widgets.filter(
         (w) => w.id !== action.payload
       );
-      console.log(
-        `Deleting widget ${action.payload}. Remaining widgets:`,
-        updatedWidgets.length
-      );
       return {
         ...state,
         widgets: updatedWidgets,
@@ -62,6 +59,12 @@ function reducer(state, action) {
         selectedWidgetId: null,
         isSaving: true
       };
+    case "SET_LAYOUT":
+      return {
+        ...state,
+        widgets: action.payload,
+        isSaving: true
+      };
     case "SET_THEME":
       return { ...state, theme: action.payload, isSaving: true };
     case "SET_SEASONAL_THEME":
@@ -76,6 +79,8 @@ function reducer(state, action) {
       return { ...state, activeUsers: action.payload };
     case "SET_LAST_MODIFIED_BY":
       return { ...state, lastModifiedBy: action.payload };
+    case "SET_COMPANY":
+      return { ...state, selectedCompany: action.payload };
     case "SET_LOADING":
       return { ...state, isLoading: action.payload };
     case "SET_SAVING":
@@ -94,6 +99,33 @@ function reducer(state, action) {
 
 export const DashboardProvider = ({ children }) => {
   const [state, dispatch] = useReducer(reducer, initialState);
+
+  // Load theme preferences from localStorage on mount (before/independent of Firebase)
+  useEffect(() => {
+    try {
+      const storedTheme = localStorage.getItem("dashboard_theme");
+      const storedSeasonal = localStorage.getItem("dashboard_seasonal_theme");
+      if (storedTheme === "dark" || storedTheme === "light") {
+        dispatch({ type: "SET_THEME", payload: storedTheme });
+      }
+      if (storedSeasonal !== null) {
+        // storedSeasonal: "true" | "false"
+        dispatch({ type: "SET_SEASONAL_THEME", payload: storedSeasonal === "true" ? true : storedSeasonal === "false" ? false : null });
+      }
+    } catch (_) {}
+  }, []);
+
+  // Persist theme preferences to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem("dashboard_theme", state.theme);
+      if (state.seasonalTheme === null) {
+        localStorage.removeItem("dashboard_seasonal_theme");
+      } else {
+        localStorage.setItem("dashboard_seasonal_theme", String(state.seasonalTheme));
+      }
+    } catch (_) {}
+  }, [state.theme, state.seasonalTheme]);
 
   // Save dashboard state to Firebase whenever it changes
   const saveToFirebase = useCallback(async (dashboardData) => {
